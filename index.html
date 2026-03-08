@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Поздравление с 8 Марта</title>
+    <link rel="stylesheet" href="test.css">
+</head>
+<body>
+<h1>🌹Дорогая мама, с 8 Марта!🌹</h1>
+
+<p>🎉Спасибо за Любовь, заботу и поддержку!🎉</p>
+
+<img src="flowers.jpg" alt="Цветы">
+<button id="surpriseBtn">🦋Открыть сюрприз🦋</button>
+
+<div class="surprise" id="surpriseMessage">
+    🌸 Ты самая лучшая! 🌸
+</div>
+
+<script>
+    // Получаем элементы кнопки и блока с сюрпризом
+    const button = document.getElementById('surpriseBtn');
+    const surprise = document.getElementById('surpriseMessage');
+
+    // Добавляем обработчик события клика на кнопку
+    button.addEventListener('click', function() {
+        // Переключаем класс show для отображения/скрытия сюрприза
+        surprise.classList.toggle('show');
+
+        // Меняем текст кнопки в зависимости от состояния
+        if (surprise.classList.contains('show')) {
+            button.innerHTML = '✨ Закрыть сюрприз ✨';
+
+            // Добавляем небольшую анимацию при появлении
+            surprise.style.animation = 'none';
+            surprise.offsetHeight; // Форсируем перерисовку
+            surprise.style.animation = 'slideUp 1s ease-out';
+        } else {
+            button.innerHTML = '🦋 Открыть сюрприз 🦋';
+        }
+    });
+</script>
+
+</body>
+</html>
